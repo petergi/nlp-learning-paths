@@ -13,12 +13,13 @@ The concepts and techniques covered here are drawn from various NLP textbooks an
 ├── src/nlp_learning/     # shared NLP utility modules
 ├── tests/                # unit tests for utility modules
 ├── data/                 # reusable datasets (sentiment, topics, chatbot KB)
+├── .python-version       # Python version pin for tools like pyenv / VS Code (3.13)
 └── pyproject.toml
 ```
 
 ## Getting Started
 
-**Prerequisites:** Python 3.10 – 3.13 (3.14 is not yet supported by spaCy). Verify with:
+**Prerequisites:** Python 3.10 – 3.13 (3.14 is not yet supported by spaCy). The repo includes a `.python-version` file pinning 3.13 for tools like pyenv and VS Code. Verify with:
 
 ```bash
 python3 --version
@@ -74,7 +75,7 @@ python3 --version
 
 ### Option B: VS Code
 
-The repository includes workspace settings (`.vscode/`) that configure the Python interpreter and recommended extensions automatically.
+The repository includes workspace settings (`.vscode/`) that provide recommended extensions and helpful defaults. VS Code will usually detect your `.venv` environment automatically, but you may need to select it as the Python interpreter the first time (see below).
 
 1. **Open the project folder** in VS Code (`File > Open Folder...`).
 
@@ -86,7 +87,13 @@ The repository includes workspace settings (`.vscode/`) that configure the Pytho
 3. **Create the virtual environment.** Open the integrated terminal (<kbd>Ctrl</kbd>+<kbd>`</kbd>) and run:
 
    ```bash
+   # macOS / Linux
    python3 -m venv .venv
+   ```
+
+   ```powershell
+   # Windows (PowerShell)
+   py -m venv .venv
    ```
 
    VS Code will detect the new environment and ask to select it as the interpreter — click **Yes**. If it doesn't, open the Command Palette (<kbd>Cmd</kbd>/<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>) and run **Python: Select Interpreter**, then choose `.venv`.
